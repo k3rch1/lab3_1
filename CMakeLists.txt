@@ -17,6 +17,8 @@ enable_testing()
 
 add_subdirectory(${CMAKE_SOURCE_DIR}/subs/lab5)
 
+add_subdirectory(${CMAKE_SOURCE_DIR}/subs/lab6)
+
 add_subdirectory(${CMAKE_SOURCE_DIR}/tests)
 
 add_executable(gui 
@@ -27,4 +29,8 @@ add_executable(gui
 
 target_include_directories(gui PRIVATE include)
 
-target_link_libraries(gui PRIVATE Qt6::Widgets lab5)
+target_link_libraries(gui PRIVATE 
+    Qt6::Widgets
+    lab5
+    lab6
+)

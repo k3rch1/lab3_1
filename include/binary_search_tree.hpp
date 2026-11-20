@@ -105,24 +105,14 @@ void binary_search_tree<T>::insert(const T& value) {
         return;
     }
 
-    node* cur = root_.get();
-    while (true) {
-        if (cur->value_ < value) {
-            if (cur->right) cur = cur->right.get();
-            else {
-                cur->right = std::make_unique<node>(value);
-                break;
-            }
-            
-        }
-        else if (value < cur->value_) {
-            if (cur->left) cur = cur->left.get();
-            else {
-                cur->left = std::make_unique<node>(value);
-                break;
-            }
-        } else break;
+    std::unique_ptr<node>* cur = &root_;
+    while (*cur) {
+        if (value < (*cur)->value_) cur = &(*cur)->left;
+        else if ((*cur)->value_ < value) cur = &(*cur)->right;
+        else return;
     }
+
+    *cur = std::make_unique<node>(value);
 }
 
 template <class T>

@@ -21,13 +21,13 @@ public:
 
 private:
     array_sequence<binary_search_tree<int>*> trees;
-    array_sequence<set<int>*> set;
+    array_sequence<set<int>*> sets;
 
     QListWidget* tree_list;
     QListWidget* set_list;
 
     QWidget* workspace;
-    QHBoxLayout* elements_layout;
+    QVBoxLayout* elements_layout;
 
     QWidget* tree_controls;
     QWidget* tree_element_controls;

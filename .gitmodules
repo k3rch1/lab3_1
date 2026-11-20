@@ -1,3 +1,6 @@
 [submodule "subs/lab5"]
 	path = subs/lab5
 	url = https://github.com/k3rch1/lab5
+[submodule "subs/lab6"]
+	path = subs/lab6
+	url = https://github.com/k3rch1/lab6.git
