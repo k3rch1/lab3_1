@@ -30,9 +30,7 @@ public:
     size_t size() const;
 
     template<class F>
-    void traverse(F func, traversal_order order) const {
-        tree_.traverse(func, order);
-    }
+    void traverse(F func, traversal_order order) const;
 
     set operator|(const set& other) const;
     set operator&(const set& other) const;
@@ -192,4 +190,10 @@ bool set<T>::operator<=(const set<T>& other) const {
 template<class T>
 bool set<T>::operator==(const set<T>& other) const {
     return size() == other.size() && *this <= other;
+}
+
+template<class T>
+template<class F>
+void set<T>::traverse(F func, traversal_order order) const {
+    tree_.traverse(func, order);
 }

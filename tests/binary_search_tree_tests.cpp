@@ -241,9 +241,9 @@ TEST(binary_search_tree, traverse_empty) {
 
 TEST(binary_search_tree, map) {
     binary_search_tree<int> tree = {4, 2, 6, 1, 3};
-    auto mapped = tree.map([](int value) {
-        return value * 2;
-    });
+    auto mapped = tree.map<int>([](int value) {
+    return value * 2;
+});
     binary_search_tree<int> expected = {8, 4, 12, 2, 6};
 
     EXPECT_TRUE(mapped == expected);
@@ -251,7 +251,7 @@ TEST(binary_search_tree, map) {
 
 TEST(binary_search_tree, map_type_change) {
     binary_search_tree<int> tree = {1, 2, 3};
-    auto mapped = tree.map([](int value) {
+    auto mapped = tree.map<std::string>([](int value) {
         return std::to_string(value);
     });
     binary_search_tree<std::string> expected = {"1", "2", "3"};
@@ -280,7 +280,7 @@ TEST(binary_search_tree, filter_empty_result) {
 
 TEST(binary_search_tree, reduce) {
     binary_search_tree<int> tree = {4, 2, 6, 1, 3};
-    auto result = tree.reduce([](int acc, int value) {
+    auto result = tree.reduce<int>([](int acc, int value) {
         return acc + value;
     }, 0, traversal_order::KLP);
 
@@ -289,7 +289,7 @@ TEST(binary_search_tree, reduce) {
 
 TEST(binary_search_tree, reduce_order) {
     binary_search_tree<int> tree = {4, 2, 6, 1, 3};
-    auto result = tree.reduce([](std::string acc, int value) {
+    auto result = tree.reduce<std::string>([](std::string acc, int value) {
         return acc + std::to_string(value);
     }, std::string{}, traversal_order::LKP);
 
